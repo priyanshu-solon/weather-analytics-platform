@@ -1,11 +1,15 @@
 // components/WeatherHero.tsx
-import { getCityContext } from "@/services/weather";
+import { getCityContext, getTemperaturePalette } from "@/services/weather";
 
 export default function WeatherHero({ data, location }: { data: any, location: string }) {
   const context = getCityContext(location);
+  const palette = getTemperaturePalette(data.current.temperature_2m);
 
   return (
-    <div className="relative w-full h-[45vh] lg:h-full rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl group">
+    <div
+      className="relative w-full h-[45vh] lg:h-full rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl group"
+      style={{ background: palette.background }}
+    >
       {/* Background Image Layer */}
       <div 
         className="absolute inset-0 bg-cover bg-center transition-transform duration-1000 group-hover:scale-105"

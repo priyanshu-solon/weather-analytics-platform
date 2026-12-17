@@ -53,3 +53,53 @@ export const getWeatherMood = (code: number) => {
   if (code <= 4) return "from-slate-600 to-slate-900";   // Cloudy
   return "from-blue-700 to-indigo-900";                  // Rainy
 };
+
+export const getTemperaturePalette = (temperatureC: number) => {
+  if (temperatureC <= 0) {
+    return {
+      background: "linear-gradient(135deg, #172554 0%, #2563eb 100%)",
+      accent: "#60a5fa",
+      foreground: "#eff6ff",
+    };
+  }
+  if (temperatureC <= 10) {
+    return {
+      background: "linear-gradient(135deg, #1e3a8a 0%, #0ea5e9 100%)",
+      accent: "#7dd3fc",
+      foreground: "#f0f9ff",
+    };
+  }
+  if (temperatureC <= 20) {
+    return {
+      background: "linear-gradient(135deg, #0369a1 0%, #14b8a6 100%)",
+      accent: "#5eead4",
+      foreground: "#f0fdfa",
+    };
+  }
+  if (temperatureC <= 25) {
+    return {
+      background: "linear-gradient(135deg, #0f766e 0%, #84cc16 100%)",
+      accent: "#bef264",
+      foreground: "#f7fee7",
+    };
+  }
+  if (temperatureC <= 30) {
+    return {
+      background: "linear-gradient(135deg, #ca8a04 0%, #f97316 100%)",
+      accent: "#fdba74",
+      foreground: "#fff7ed",
+    };
+  }
+  if (temperatureC <= 35) {
+    return {
+      background: "linear-gradient(135deg, #ea580c 0%, #dc2626 100%)",
+      accent: "#fca5a5",
+      foreground: "#fff1f2",
+    };
+  }
+  return {
+    background: "linear-gradient(135deg, #b91c1c 0%, #7f1d1d 100%)",
+    accent: "#fecaca",
+    foreground: "#fff1f2",
+  };
+};

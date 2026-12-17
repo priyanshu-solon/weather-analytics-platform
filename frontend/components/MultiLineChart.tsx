@@ -9,6 +9,7 @@ import {
   Tooltip,
   CartesianGrid,
 } from "recharts";
+import { getTemperaturePalette } from "@/services/weather";
 
 interface MultiLineChartProps {
   hourly: any;
@@ -30,6 +31,12 @@ export default function MultiLineChart({ hourly, isCelsius }: MultiLineChartProp
       Wind: hourly.wind_speed_10m ? Math.round(hourly.wind_speed_10m[i]) : 5,
     };
   });
+  const averageTemperatureC =
+    hourly.temperature_2m
+      .slice(0, 24)
+      .reduce((sum: number, temp: number) => sum + temp, 0) /
+    Math.max(hourly.temperature_2m.slice(0, 24).length, 1);
+  const temperaturePalette = getTemperaturePalette(averageTemperatureC);
 
   return (
     <div className="w-full h-[250px] sm:h-[300px] md:h-[350px]">
@@ -80,7 +87,7 @@ export default function MultiLineChart({ hourly, isCelsius }: MultiLineChartProp
           <Line
             type="monotone"
             dataKey="Temp"
-            stroke="#fbbf24"
+            stroke={temperaturePalette.accent}
             strokeWidth={3}
             dot={false}
             animationDuration={1000}

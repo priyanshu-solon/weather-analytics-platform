@@ -1,8 +1,12 @@
-import { WeatherData } from "@/types/weather";
+import { getTemperaturePalette } from "@/services/weather";
 
 export default function WeatherCard({ data, location }: { data: any; location: string }) {
+  const palette = getTemperaturePalette(data.current.temperature_2m);
   return (
-    <div className="bg-blue-600 p-8 rounded-[2.5rem] text-white shadow-2xl h-full flex flex-col justify-between">
+    <div
+      className="p-8 rounded-[2.5rem] text-white shadow-2xl h-full flex flex-col justify-between"
+      style={{ background: palette.background, color: palette.foreground }}
+    >
       <div>
         <p className="text-sm font-black uppercase tracking-widest opacity-70 mb-2">
           {location}

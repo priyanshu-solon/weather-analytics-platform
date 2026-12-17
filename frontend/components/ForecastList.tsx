@@ -1,5 +1,7 @@
 "use client";
 
+import { getTemperaturePalette } from "@/services/weather";
+
 interface ForecastListProps {
   daily: any;
   isCelsius: boolean;
@@ -21,7 +23,10 @@ export default function ForecastList({ daily, isCelsius }: ForecastListProps) {
       {daily.time.map((date: string, i: number) => (
         <div 
           key={i} 
-          className="flex flex-col items-center p-6 rounded-[2rem] bg-white/5 border border-white/5 hover:border-blue-500/30 transition-all group"
+          className="flex flex-col items-center p-6 rounded-[2rem] border border-white/10 transition-all group"
+          style={{
+            background: getTemperaturePalette(daily.temperature_2m_max[i]).background,
+          }}
         >
           <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">
             {new Date(date).toLocaleDateString('en-US', { weekday: 'short' })}
@@ -31,11 +36,11 @@ export default function ForecastList({ daily, isCelsius }: ForecastListProps) {
             {daily.weather_code[i] < 3 ? '☀️' : daily.weather_code[i] < 60 ? '☁️' : '🌧️'}
           </div>
           
-          <p className="text-xl font-bold">
+          <p className="text-xl font-bold" style={{ color: "#ffffff" }}>
             {formatValue(daily.temperature_2m_max[i])}°{unitLabel}
           </p>
           
-          <p className="text-xs text-slate-500 font-bold">
+          <p className="text-xs text-white/70 font-bold">
             {formatValue(daily.temperature_2m_min[i])}°{unitLabel}
           </p>
           
