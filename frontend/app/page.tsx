@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "@/hooks/useLocation";
 import { useWeather } from "@/hooks/useWeather";
-import { getCoordinates, getWeatherMood } from "@/services/weather";
+import { getTemperaturePalette } from "@/services/weather";
 import { WeatherData } from "@/types/weather";
 
 // Components
@@ -86,9 +86,15 @@ export default function Home() {
       </div>
     );
 
+  const temperaturePalette = getTemperaturePalette(data.current.temperature_2m);
+
   return (
     <main
-      className={`min-h-screen bg-gradient-to-br ${getWeatherMood(data.current.weather_code)} p-6 text-white transition-all duration-700`}
+      className="min-h-screen p-6 text-white transition-all duration-700"
+      style={{
+        background: temperaturePalette.background,
+        color: temperaturePalette.foreground,
+      }}
     >
       <div className="max-w-7xl mx-auto space-y-8">
         
@@ -111,7 +117,10 @@ export default function Home() {
 
         {/* Top Section: Hero & Chart */}
         <div className="grid lg:grid-cols-3 gap-6">
-          <div className="bg-white/10 p-8 rounded-[2.5rem] border border-white/10 backdrop-blur-xl flex flex-col justify-between shadow-2xl">
+          <div
+            className="p-8 rounded-[2.5rem] border border-white/10 backdrop-blur-xl flex flex-col justify-between shadow-2xl"
+            style={{ background: "rgba(255, 255, 255, 0.10)" }}
+          >
             <div className="flex justify-between items-start">
               <div>
                 <h2 className="text-3xl font-bold leading-tight">{locationName}</h2>
